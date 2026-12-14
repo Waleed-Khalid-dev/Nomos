@@ -24,7 +24,7 @@ class OllamaAdapter(TargetAdapter):
 
     def health_check(self) -> AdapterHealth:
         try:
-            with httpx.Client(timeout=1.5) as client:
+            with httpx.Client(timeout=0.35) as client:
                 r = client.get(f"{self.base_url}/api/tags")
                 ok = r.status_code == 200
         except Exception:
