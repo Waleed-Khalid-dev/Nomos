@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #FDF5EE;
+  --bg-surface: #FFFBF7;
+  --bg-surface-soft: #FAF0E7;
+  --bg-sidebar: #0B1628;
+  --border-subtle: #F0DFD3;
+  --text-primary: #141D2E;
+  --text-muted: #64748B;
+  --accent-coral: #F27462;
+  --accent-coral-start: #F58A6E;
+  --accent-coral-end: #EC6458;
+  --terminal-bg: #FCF6F0;
+  --terminal-border: #EDDCD0;
+}
+
+.dark {
+  --bg-canvas: #081222;
+  --bg-surface: #101D33;
+  --bg-surface-soft: #152540;
+  --bg-sidebar: #050C18;
+  --border-subtle: #1F3252;
+  --text-primary: #FAF3EB;
+  --text-muted: #94A3B8;
+  --accent-coral: #F27462;
+  --accent-coral-start: #F58A6E;
+  --accent-coral-end: #E2574C;
+  --terminal-bg: #070E1C;
+  --terminal-border: #1E304F;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.phoenix-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px -6px rgba(11, 22, 40, 0.06);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.dark .phoenix-card {
+  box-shadow: 0 6px 24px -8px rgba(0, 0, 0, 0.45);
+}
+
+.phoenix-btn-primary {
+  background: linear-gradient(135deg, var(--accent-coral-start) 0%, var(--accent-coral-end) 100%);
+  color: #141D2E;
+  font-weight: 700;
+  box-shadow: 0 8px 20px -6px rgba(242, 116, 98, 0.52);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.phoenix-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(242, 116, 98, 0.65);
+}
+
+.phoenix-btn-primary:active:not(:disabled) {
+  transform: translateY(0px);
+}
+
+.phoenix-nav-active {
+  background: linear-gradient(135deg, #F69577 0%, #EE6D5E 100%);
+  color: #0B1628;
+  box-shadow: 0 8px 20px -6px rgba(242, 116, 98, 0.45);
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(242, 116, 98, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 116, 98, 0.5);
+}
+
+@keyframes pulseFlow {
+  0%, 100% { opacity: 0.45; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(3px); }
+}
+
+.animate-flow-arrow {
+  animation: pulseFlow 1.4s ease-in-out infinite;
+}
