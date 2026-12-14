@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/design/nomos-logo.jpeg" alt="Nomos Phoenix Emblem" width="128" />
+<img src="assets/nomos-logo-rounded.png" alt="Nomos Phoenix Emblem" width="136" />
 
 # Nomos (νόμος)
 
