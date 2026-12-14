@@ -23,8 +23,19 @@ class OllamaAdapter(TargetAdapter):
         self.model = model or os.getenv("NOMOS_OLLAMA_MODEL", "llama3.1")
 
     def health_check(self) -> AdapterHealth:
+        import socket
+        from urllib.parse import urlparse
+
+        ok = False
+        parsed = urlparse(self.base_url)
+        host = parsed.hostname or "127.0.0.1"
+        if host == "localhost":
+            host = "127.0.0.1"
+        port = parsed.port or 11434
         try:
-            with httpx.Client(timeout=0.35) as client:
+            with socket.create_connection((host, port), timeout=0.15):
+                pass
+            with httpx.Client(timeout=0.5) as client:
                 r = client.get(f"{self.base_url}/api/tags")
                 ok = r.status_code == 200
         except Exception:

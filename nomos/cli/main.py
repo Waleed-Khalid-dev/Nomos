@@ -260,7 +260,9 @@ def cmd_demo_seed(
 
 def _check_local_health(url: str) -> bool:
     try:
-        with urllib.request.urlopen(url, timeout=0.6) as resp:
+        # Bypass any OS HTTP proxy for local 127.0.0.1 health checks
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(url, timeout=3.0) as resp:
             return resp.status == 200
     except Exception:
         return False
