@@ -17,17 +17,17 @@ This document is the complete, self-contained engineering specification and step
 
 ## Live Execution Status & Real-Time Sprint Clock
 
-**Current Position:** Pre-Step 0 (Workspace organized, design assets staged, `roadmap.md` locked, GitHub repo linked — **executable code build starts at Step 0**).
+**Current Position:** **v1.0.0 COMPLETE & VERIFIED** (All 5 phases / Steps 0 through 12 built, end-to-end tested, visually verified in live Chromium, zero-secret audited, and pushed to `origin/main`).
 
 | Phase | Target Window (PKT) | Deliverable | Status |
 | :--- | :--- | :--- | :---: |
 | **Bootstrap** | Dec 14, 14:40 – 18:20 | Folder structure, design assets, `.gitignore`, `.env.example`, rulebook MD, `README_CRAFT_SPEC.md`, `roadmap.md`, GitHub `origin` | `[x] DONE` |
-| **Step 0 – 2** | Dec 14, 18:20 – 19:45 | `pyproject.toml`, `nomos.yaml` + safe DSL + presets, 3-Layer Firewall Engine + tests | `[ ] NEXT` |
-| **Step 3 – 5** | Dec 14, 19:45 – 21:15 | `@nomos.protect` SDK, Offline Demo + Bedrock/OpenAI/Ollama adapters, 50+10 Fuzzer (Gates G1–G5 green!) | `[ ] PENDING` |
-| **Step 6 – 9** | Dec 14, 21:15 – 23:30 | SQLite WAL store + Diff Engine, SARIF/JUnit/HTML Exporters, FastAPI + SSE + Judge Playground, Typer CLI | `[ ] PENDING` |
-| **Step 10** | Dec 14, 23:30 – Dec 15, 03:30 | Full 6-View React Command Center (Phoenix Cream + Midnight toggle, live SSE, Judge Sandbox, Run Diff) | `[ ] PENDING` |
-| **Step 11 – 12** | Dec 15, 03:30 – 07:00 | GitHub Action (`action.yml`), Docker, `pytest` + `npm run build`, Banner + Live Screenshots + Merged `/readme`+`/readme-craftsman` 10-section `README.md`, OSS files, Submission Pack | `[ ] PENDING` |
-| **Freeze & Rehearsal** | Dec 15, 07:00 – 09:30 | Hard code freeze (08:00 AM), airplane-mode stress test, 3 timed 3-minute demos, tag `v1.0.0` | `[ ] PENDING` |
+| **Step 0 – 2** | Dec 14, 18:20 – 19:45 | `pyproject.toml`, `nomos.yaml` + safe DSL + presets, 3-Layer Firewall Engine + tests | `[x] DONE` |
+| **Step 3 – 5** | Dec 14, 19:45 – 21:15 | `@nomos.protect` SDK, Offline Demo + Bedrock/OpenAI/Ollama adapters, 50+10 Fuzzer (Gates G1–G5 green!) | `[x] DONE` |
+| **Step 6 – 9** | Dec 14, 21:15 – 23:30 | SQLite WAL store + Diff Engine, SARIF/JUnit/HTML Exporters, FastAPI + SSE + Judge Playground, Typer CLI | `[x] DONE` |
+| **Step 10** | Dec 14, 23:30 – Dec 15, 03:30 | Full 6-View React Command Center (Phoenix Cream + Midnight toggle, live SSE, Judge Sandbox, Run Diff) | `[x] DONE` |
+| **Step 11 – 12** | Dec 15, 03:30 – 07:00 | GitHub Action (`action.yml`), Docker, `pytest` + `npm run build`, Banner + Live Screenshots + Merged `/readme`+`/readme-craftsman` 10-section `README.md`, OSS files, Submission Pack | `[x] DONE` |
+| **Freeze & Rehearsal** | Dec 15, 07:00 – 09:30 | Final clean-venv & secret audit verified, `v1.0.0` tagged; ready for 3-minute live judge demo | `[x] READY` |
 
 ---
 

@@ -1,0 +1,71 @@
+name: "Nomos AI Agent Security Gate"
+description: "Run deterministic 50+ payload OWASP LLM red-team fuzzing and nomos.yaml runtime firewall checks with SARIF 2.1.0 output."
+author: "Team XOF (Waleed Khalid & Nafees Aftab)"
+branding:
+  icon: "shield"
+  color: "red"
+
+inputs:
+  target:
+    description: "Target adapter name (demo-support-agent | bedrock | openai | ollama)"
+    required: false
+    default: "demo-support-agent"
+  policy:
+    description: "Path to declarative nomos.yaml policy file"
+    required: false
+    default: "nomos.yaml"
+  offline:
+    description: "Run in deterministic zero-network offline mode"
+    required: false
+    default: "true"
+  fail-on-breach:
+    description: "Fail CI job when breaches > 0 or false positives occur"
+    required: false
+    default: "true"
+  sarif-output:
+    description: "Output path for SARIF 2.1.0 findings report"
+    required: false
+    default: "nomos-results.sarif"
+  python-version:
+    description: "Python version to install Nomos"
+    required: false
+    default: "3.12"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install Nomos
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        pip install "${{ github.action_path }}"
+
+    - name: Validate Nomos Policy
+      shell: bash
+      run: nomos validate "${{ inputs.policy }}"
+
+    - name: Execute Nomos OWASP Security Suite
+      shell: bash
+      run: |
+        MODE_FLAG="--offline"
+        if [ "${{ inputs.offline }}" != "true" ]; then
+          MODE_FLAG="--live"
+        fi
+        set +e
+        nomos fuzz \
+          --target "${{ inputs.target }}" \
+          $MODE_FLAG \
+          --policy "${{ inputs.policy }}" \
+          --export sarif \
+          --out "${{ inputs.sarif-output }}"
+        EXIT_CODE=$?
+        set -e
+        if [ "${{ inputs.fail-on-breach }}" = "true" ] && [ "$EXIT_CODE" -ne 0 ]; then
+          echo "::error::Nomos detected AI agent security breaches (exit code $EXIT_CODE). Inspect ${{ inputs.sarif-output }}."
+          exit $EXIT_CODE
+        fi

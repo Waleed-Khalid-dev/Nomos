@@ -1,0 +1,20 @@
+services:
+  nomos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nomos-guard:1.0.0
+    container_name: nomos-command-center
+    ports:
+      - "8000:8000"
+    environment:
+      - NOMOS_DEFAULT_ADAPTER=offline
+      - NOMOS_DB_PATH=/data/nomos.db
+      - NOMOS_POLICY_PATH=/app/nomos.yaml
+    volumes:
+      - ./nomos.yaml:/app/nomos.yaml
+      - nomos_data:/data
+    restart: unless-stopped
+
+volumes:
+  nomos_data:

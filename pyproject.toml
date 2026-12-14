@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "nomos-guard"
 version = "1.0.0"
 description = "Nomos (νόμος) — Codified Law for Autonomous AI Agents: deterministic runtime firewall SDK, 50+ payload OWASP LLM fuzzer, YAML tool guardrails, and red-team command center."
+readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [
