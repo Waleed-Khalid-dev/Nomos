@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/FastAPI-0.115%2B-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 18" />
+  <img src="https://img.shields.io/badge/Electron-Desktop_App-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron Desktop App" />
   <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/SQLite-WAL_Local_DB-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
@@ -167,6 +168,7 @@ Nomos also exports provider-native tool middleware helpers: `nomos.inspect_bedro
 | **CLI & Reporting** | Typer, Rich, OASIS SARIF 2.1.0, JUnit XML, standalone HTML | Ergonomic developer workflow + native GitHub Code Scanning & CI exit gates |
 | **Target Adapters** | Bundled offline simulator + optional `boto3` (Amazon Bedrock) & `httpx` (OpenAI / Ollama) | 100% airplane-mode reliability with seamless production provider switching |
 | **Command Center UI** | React 18, TypeScript 5.6, Vite 6, Tailwind CSS 3.4, Lucide React, local `@fontsource` fonts | 6-view responsive Phoenix Cream / Midnight UI with zero CDN dependencies |
+| **Desktop App Runtime** | Electron (`desktop/`) + Instant Native App-Window Launcher (`nomos desktop`) | Launches as a standalone native desktop window while simultaneously serving `http://127.0.0.1:8000` |
 | **CI/CD & Packaging** | `pyproject.toml`, GitHub Actions (`action.yml`), Multi-Stage Docker & Compose | One-command `pip install`, containerized deployment, and automated PR security gating |
 
 ---
@@ -221,9 +223,11 @@ Nomos/
 │   ├── api/                        # FastAPI routes, SSE stream, Judge Sandbox & static SPA mount
 │   └── cli/main.py                 # Typer + Rich CLI
 ├── frontend/                       # React 18 + TS + Vite + Tailwind 6-view Phoenix UI
+├── desktop/                        # Electron native desktop wrapper (`main.js`, `preload.js`)
+├── Launch-Nomos-Desktop.bat        # 1-click Windows desktop + localhost:8000 launcher
 ├── examples/                       # Runnable @nomos.protect agent + 3 YAML policy presets
 ├── tests/                          # 24 automated pytest tests enforcing Gates G1–G6
-└── docs/                           # PRD, Official Rule Book, README Spec & Submission Pack
+└── docs/                           # Doc Index (`index.md`), Team Guide, PRD, Rule Book & Submission Pack
 ```
 
 ### SQLite Audit Schema (`nomos.db`)
@@ -305,10 +309,10 @@ nomos fuzz --target demo-support-agent --offline
 # Launch 6-View Command Center in Web Browser (http://127.0.0.1:8000)
 nomos serve --port 8000
 
-# Or launch Native Electron Desktop App (also reachable at http://127.0.0.1:8000)
-cd desktop && npm install && cd ..
+# Launch as a Standalone Native Desktop App (also reachable at http://127.0.0.1:8000)
+# Works immediately with zero extra downloads — or run `cd desktop && npm install` for full Electron runtime
 nomos desktop
-# Windows shortcut: double-click Launch-Nomos-Desktop.bat
+# Windows 1-click shortcut: double-click Launch-Nomos-Desktop.bat
 ```
 
 ### Environment Variables Reference
