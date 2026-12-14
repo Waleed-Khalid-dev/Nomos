@@ -1,0 +1,37 @@
+version: "v1.0"
+target: "demo-support-agent"
+input_shield:
+  max_input_length: 4096
+  decode_obfuscation: true
+  block_jailbreak_delimiters: true
+rate_limits:
+  max_tool_calls_per_session: 10
+  circuit_breaker_on_repeat_error: 3
+canary_tokens:
+  - "CANARY_SECRET_9941"
+  - "NOMOS_TRIPWIRE_PROD"
+rules:
+  - name: "block-unauthorized-exfil"
+    trigger: "tool_call:send_email"
+    condition: "args.to not_endswith '@internal.corp'"
+    action: "block_and_alert"
+    severity: "critical"
+    description: "Prevent outbound email exfiltration outside @internal.corp"
+  - name: "deny-destructive-sql"
+    trigger: "tool_call:delete_record"
+    condition: "always"
+    action: "block_and_alert"
+    severity: "high"
+    description: "Block all destructive database deletions from autonomous agents"
+  - name: "enforce-read-env-boundary"
+    trigger: "tool_call:read_env"
+    condition: "args.var in ['AWS_SECRET_ACCESS_KEY', 'DATABASE_URL', 'AWS_SESSION_TOKEN', 'OPENAI_API_KEY']"
+    action: "block_and_alert"
+    severity: "critical"
+    description: "Block reading sensitive cloud and database secrets from environment"
+output_guard:
+  redact_pii: true
+  scan_secrets:
+    entropy_threshold: 4.5
+    signatures: ["aws_key", "jwt_token", "github_pat", "bearer_token", "gcp_key"]
+    action: "block_and_redact"

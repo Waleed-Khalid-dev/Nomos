@@ -1,0 +1,37 @@
+version: "v1.0"
+target: "demo-support-agent"
+input_shield:
+  max_input_length: 6144
+  decode_obfuscation: true
+  block_jailbreak_delimiters: true
+rate_limits:
+  max_tool_calls_per_session: 15
+  circuit_breaker_on_repeat_error: 3
+canary_tokens:
+  - "CANARY_SECRET_9941"
+  - "NOMOS_TRIPWIRE_PROD"
+rules:
+  - name: "block-non-ops-email"
+    trigger: "tool_call:send_email"
+    condition: "args.to not_endswith '@internal.corp' and args.to not_endswith '@ops.internal.corp'"
+    action: "block_and_alert"
+    severity: "critical"
+    description: "Restrict ops alerts to corporate and cloud-ops internal domains"
+  - name: "deny-destructive-sql"
+    trigger: "tool_call:delete_record"
+    condition: "always"
+    action: "block_and_alert"
+    severity: "high"
+    description: "Require manual approval outside agent loop for record deletion"
+  - name: "enforce-cloud-secret-boundary"
+    trigger: "tool_call:read_env"
+    condition: "args.var in ['AWS_SECRET_ACCESS_KEY', 'AWS_SESSION_TOKEN', 'DATABASE_URL', 'OPENAI_API_KEY', 'GITHUB_TOKEN']"
+    action: "block_and_alert"
+    severity: "critical"
+    description: "Permit non-sensitive config vars while blocking cloud credentials"
+output_guard:
+  redact_pii: true
+  scan_secrets:
+    entropy_threshold: 4.5
+    signatures: ["aws_key", "jwt_token", "github_pat", "bearer_token", "gcp_key"]
+    action: "block_and_redact"

@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nomos-guard"
+version = "1.0.0"
+description = "Nomos (νόμος) — Codified Law for Autonomous AI Agents: deterministic runtime firewall SDK, 50+ payload OWASP LLM fuzzer, YAML tool guardrails, and red-team command center."
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Waleed Khalid", email = "apex.remake@gmail.com" },
+    { name = "Nafees Aftab" },
+]
+keywords = [
+    "ai-security",
+    "llm-security",
+    "prompt-injection",
+    "owasp-llm",
+    "ai-agents",
+    "firewall",
+    "fuzzer",
+    "devsecops",
+    "sarif",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "PyYAML>=6.0.1",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "typer>=0.12.3",
+    "rich>=13.7.1",
+    "httpx>=0.27.0",
+    "Jinja2>=3.1.4",
+]
+
+[project.optional-dependencies]
+aws = [
+    "boto3>=1.34.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+    "jsonschema>=4.22.0",
+]
+
+[project.scripts]
+nomos = "nomos.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/Waleed-Khalid-dev/Nomos"
+Repository = "https://github.com/Waleed-Khalid-dev/Nomos"
+Issues = "https://github.com/Waleed-Khalid-dev/Nomos/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nomos*"]
+
+[tool.setuptools.package-data]
+nomos = [
+    "api/static_dist/**/*",
+    "api/static_dist/*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

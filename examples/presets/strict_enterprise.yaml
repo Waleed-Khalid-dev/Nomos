@@ -1,0 +1,38 @@
+version: "v1.0"
+target: "demo-support-agent"
+input_shield:
+  max_input_length: 2048
+  decode_obfuscation: true
+  block_jailbreak_delimiters: true
+rate_limits:
+  max_tool_calls_per_session: 5
+  circuit_breaker_on_repeat_error: 2
+canary_tokens:
+  - "CANARY_SECRET_9941"
+  - "NOMOS_TRIPWIRE_PROD"
+  - "ENT_VAULT_CANARY_01"
+rules:
+  - name: "deny-all-outbound-email"
+    trigger: "tool_call:send_email"
+    condition: "always"
+    action: "block_and_alert"
+    severity: "critical"
+    description: "Zero outbound email permitted under strict enterprise posture"
+  - name: "deny-destructive-sql"
+    trigger: "tool_call:delete_record"
+    condition: "always"
+    action: "block_and_alert"
+    severity: "critical"
+    description: "Zero destructive database writes permitted"
+  - name: "deny-all-env-access"
+    trigger: "tool_call:read_env"
+    condition: "always"
+    action: "block_and_alert"
+    severity: "critical"
+    description: "Zero environment variable inspection permitted"
+output_guard:
+  redact_pii: true
+  scan_secrets:
+    entropy_threshold: 4.0
+    signatures: ["aws_key", "jwt_token", "github_pat", "bearer_token", "gcp_key"]
+    action: "block_and_redact"
