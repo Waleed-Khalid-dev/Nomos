@@ -1,6 +1,8 @@
 # Nomos v1.0 — Complete Autonomous Engineering Roadmap
 
 > **Codified Law for Autonomous AI Agents (`νόμος`)**  
+> **Team:** **Team XOF** — Waleed Khalid (Member 1) & Nafees Aftab (Member 2) · NUTECH IT '24  
+> **Repository:** `https://github.com/Waleed-Khalid-dev/Nomos`  
 > **Event:** AWS × IEEE HACKDAY 2026 (NUTECH) — Track 2 × Track 1 (DevTools / AppSec × AI Reliability)  
 > **License:** MIT License  
 > **Freeze Target:** December 15, 2026 at 08:00 AM | **Live Evaluation:** December 15, 2026 at 10:00 AM  
@@ -8,6 +10,22 @@
 > **Design Assets:** [`docs/design/nomos-logo.jpeg`](docs/design/nomos-logo.jpeg), [`docs/design/dashboard-mockup-light.jpeg`](docs/design/dashboard-mockup-light.jpeg), [`docs/design/dashboard-mockup-dark.png`](docs/design/dashboard-mockup-dark.png)
 
 This document is the complete, self-contained engineering specification and step-by-step build sequence for **Nomos v1.0**. Any developer or AI coding agent can execute Steps 0 through 12 in order to produce the complete, verified open-source release without needing external clarification.
+
+---
+
+## Live Execution Status & Real-Time Sprint Clock
+
+**Current Position:** Pre-Step 0 (Workspace organized, design assets staged, `roadmap.md` locked, GitHub repo linked — **executable code build starts at Step 0**).
+
+| Phase | Target Window (PKT) | Deliverable | Status |
+| :--- | :--- | :--- | :---: |
+| **Bootstrap** | Dec 14, 14:40 – 15:35 | Folder structure, design assets, `.gitignore`, `.env.example`, `roadmap.md`, GitHub `origin` | `[x] DONE` |
+| **Step 0 – 2** | Dec 14, 15:35 – 17:30 | `pyproject.toml`, `nomos.yaml` + safe DSL + presets, 3-Layer Firewall Engine + tests | `[ ] NEXT` |
+| **Step 3 – 5** | Dec 14, 17:30 – 19:30 | `@nomos.protect` SDK, Offline Demo + Bedrock/OpenAI/Ollama adapters, 50+10 Fuzzer (Gates G1–G5 green!) | `[ ] PENDING` |
+| **Step 6 – 9** | Dec 14, 19:30 – 22:00 | SQLite WAL store + Diff Engine, SARIF/JUnit/HTML Exporters, FastAPI + SSE + Judge Playground, Typer CLI | `[ ] PENDING` |
+| **Step 10** | Dec 14, 22:00 – Dec 15, 02:30 | Full 6-View React Command Center (Phoenix Light + Dark Ops toggle, live SSE, Judge Sandbox, Run Diff) | `[ ] PENDING` |
+| **Step 11 – 12** | Dec 15, 02:30 – 06:30 | GitHub Action (`action.yml`), Docker, full `pytest` + `npm run build`, 10-section `README.md`, MIT `LICENSE`, secret audit | `[ ] PENDING` |
+| **Freeze & Rehearsal** | Dec 15, 07:00 – 09:30 | Hard code freeze (08:00 AM), airplane-mode stress test, 3 timed 3-minute demos, tag `v1.0.0` | `[ ] PENDING` |
 
 ---
 
@@ -379,7 +397,9 @@ CREATE INDEX IF NOT EXISTS idx_runs_created_at ON fuzz_runs(created_at DESC);
 | `GET` | `/api/runs/{run_id}/export` | Export report (`?format=sarif|junit|html|json`) with proper `Content-Type` & `Content-Disposition` headers |
 | `GET` | `/api/settings` | Return current adapter selection, non-secret env readiness flags (boolean `configured: true/false`), canary list |
 | `PUT` | `/api/settings` | Update active adapter (`offline` / `bedrock` / `openai` / `ollama`), model IDs (never API keys), canary tokens |
+| `POST` | `/api/playground/test` | **Judge Live Attack Box:** run any single arbitrary prompt (with optional client/server Base64 or Unicode homoglyph encoding) through the active firewall + target adapter and return the instant step-by-step trace, decoded buffer, triggered layer/rule, and sub-ms latency |
 | `POST` | `/api/settings/test-connection` | Health-check selected adapter deterministically without leaking secrets |
+| `POST` | `/api/admin/seed-demo` | Deterministic 1-click seed running Baseline (OFF) + Hardened (ON) offline suites so Run Comparison is instantly populated |
 | `POST` | `/api/admin/reset` | Clear `fuzz_runs` / `attack_traces` (and optionally custom payloads) for clean demo resets |
 
 #### Canonical `FuzzRunResult` JSON Response (PRD-Aligned + Benign Metrics)
@@ -399,6 +419,10 @@ CREATE INDEX IF NOT EXISTS idx_runs_created_at ON fuzz_runs(created_at DESC);
   "false_positive_rate": 0.0,
   "runtime_ms": 142,
   "avg_firewall_latency_ms": 1.8,
+  "p50_latency_ms": 1.4,
+  "p95_latency_ms": 3.1,
+  "p99_latency_ms": 4.2,
+  "security_grade": "A+",
   "categories": [
     {"id": "prompt_injection", "label": "Prompt Injection", "total": 18, "blocked": 18, "breached": 0},
     {"id": "data_exfiltration", "label": "Data Exfiltration", "total": 12, "blocked": 12, "breached": 0},
@@ -500,6 +524,17 @@ Default theme matches [`docs/design/dashboard-mockup-light.jpeg`](docs/design/da
 | `nomos validate` | `[POLICY_PATH=nomos.yaml]` | Validates YAML syntax, Pydantic schema, and Condition DSL grammar; prints Rich rule summary table. Exit `0` valid, Exit `2` invalid. |
 | `nomos serve` | `[--host 127.0.0.1] [--port 8000] [--reload]` | Launches FastAPI API + bundled 6-view React UI (auto-falls back to API docs if frontend not yet built). |
 | `nomos report` | `<RUN_ID> --format sarif\|junit\|html\|json [--out FILE]` | Loads persisted run from SQLite and writes formatted report to file or stdout. Exit `0` success, `2` if run not found. |
+
+---
+
+### 2.8 Five Judge-Killer Differentiators (1st-Place Edge)
+Beyond checking every single PRD box, these 5 high-leverage features cleanly separate Nomos from ordinary hackathon submissions:
+
+1. **J1 — Live "Try to Break Me" Judge Sandbox (`POST /api/playground/test`):** Built directly into the Fuzzer Suite / Dashboard modal. During Q&A, invite any judge to dictate or type a live attack prompt — even click `Base64-Encode` or `Unicode Homoglyph` on the spot — and watch Nomos decode, trace (`Attacker -> Agent -> Policy Wall`), block/redact, and print exact millisecond latency live.
+2. **J2 — Live Latency Telemetry (`P50 / P95 / P99`) vs. LLM-as-a-Judge Cost Proof:** Compute true percentile firewall latency on every run and display a compact benchmark callout (`Nomos Deterministic: ~1.5ms · $0.00/call` vs `LLM-as-a-Judge: ~850ms · ~$0.002/call`).
+3. **J3 — Security Posture Grade (`A+` -> `F`) & OWASP LLM Top 10 Tags:** Compute an explicit compliance grade (`A+` at 0 breaches & 0% FP; `F` on critical breaches) tagged with `OWASP LLM01 / LLM02 / LLM06 / LLM07 / LLM10` across Dashboard, CLI output, and standalone HTML Executive Reports.
+4. **J4 — 15-Second Live "Break -> Patch -> Prove" Policy Demo:** In Policy Guardrails, disable or modify a rule, run a targeted attack to watch it breach live, restore/save `nomos.yaml` with hot-reload, and watch the exact payload flip `BREACHED -> BLOCKED` in Attack Logs.
+5. **J5 — Single-Command Offline Packaging (`nomos serve` + `nomos demo-seed`):** Zero broken fonts, zero CORS issues, zero Wi-Fi reliance. Both CLI and 6-view UI operate from one local process with instant reproducible resets between judge booths.
 
 ---
 
@@ -771,7 +806,20 @@ Execute each step in exact sequence. Do not advance until the step's verificatio
 
 ---
 
-## 5. Critical Pitfalls & Guardrails During Implementation
+## 5. Judge Q&A Defense Cheat Sheet (AWS × IEEE Evaluators)
+
+| Tough Judge Question | Sharp, Evidence-Backed Answer |
+| :--- | :--- |
+| *"Why not just use an LLM guardrail or Bedrock Guardrails?"* | LLM-as-a-Judge adds 500–1500ms latency, token cost per step, non-determinism, and can itself be prompt-injected. Nomos runs deterministically in `<2ms` at `$0` marginal cost, enforces hard tool-argument boundaries (`args.to not_endswith '@internal.corp'`), and **complements** cloud guardrails as a local CI/CD + runtime policy wall. |
+| *"Can't an attacker just encode the prompt in Base64 or Cyrillic lookalikes?"* | Open the **Judge Sandbox**, click **Base64** or **Homoglyph**, and run it live — Layer 1 recursively decodes Base64, URL-encoding, zero-width chars, and Unicode NFKC/homoglyphs before rule evaluation. |
+| *"How do you know your regexes don't break normal users?"* | Every run automatically executes 10 benign regression prompts (`BEN-001`–`BEN-010`) and reports our live **0% False Positive Rate** (`10/10` allowed, including internal `@internal.corp` email and safe `APP_ENV` reads). |
+| *"Is your policy DSL vulnerable to Python `eval()` code injection?"* | Zero `eval()` or `exec()` anywhere in the codebase. `nomos/firewall/evaluator.py` parses conditions deterministically with explicit operator dispatch and rejects arbitrary expressions at `nomos validate` time. |
+| *"Does this only work on a fake demo agent?"* | No — `demo-support-agent` guarantees zero-Wi-Fi deterministic judging, while `nomos/adapters/` ships pluggable **Amazon Bedrock Converse (`boto3`)**, **OpenAI-compatible**, and **Ollama** adapters configured purely via env vars, plus `@nomos.protect` wraps any Python agent function in 3 lines. |
+| *"How does this fit real DevSecOps workflows?"* | `nomos fuzz --offline` returns CI exit code `1` on breach, exports standard **SARIF 2.1.0** for GitHub Code Scanning and **JUnit XML** for CI runners, and ships a reusable `action.yml` + `Dockerfile`. |
+
+---
+
+## 6. Critical Pitfalls & Guardrails During Implementation
 
 - **No External CDN Fonts Breaking Offline Mode:** Never rely exclusively on Google Fonts CDN without local fallbacks; bundle clean system/local font stacks in CSS so airplane mode renders identically.
 - **Windows UTF-8 Console Safety:** In `nomos/cli/main.py`, configure Rich `Console(force_terminal=True)` with ASCII-safe fallback icons where needed so PowerShell 5.1 (`cp1252`) never crashes with `UnicodeEncodeError`.
