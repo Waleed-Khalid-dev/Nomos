@@ -369,23 +369,33 @@ def cmd_desktop(
     app_cmd = [
         browser_exe,
         f"--app={url}",
+        "--new-window",
         "--window-size=1440,900",
         f"--user-data-dir={profile_dir}",
         "--no-first-run",
         "--no-default-browser-check",
     ]
-    try:
-        app_proc = subprocess.Popen(app_cmd)
-        app_proc.wait()
-    except KeyboardInterrupt:
-        pass
-    finally:
-        if backend_proc is not None and backend_proc.poll() is None:
-            backend_proc.terminate()
-            try:
-                backend_proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                backend_proc.kill()
+    subprocess.Popen(app_cmd)
+
+    if backend_proc is not None:
+        console.print(
+            "[green][RUNNING][/green] Nomos Desktop window opened! "
+            f"Keep this console open while using the app (also live at [cyan]{url}[/cyan]). "
+            "Press [bold]Ctrl+C[/bold] to stop Nomos."
+        )
+        try:
+            backend_proc.wait()
+        except KeyboardInterrupt:
+            console.print("\n[yellow]Shutting down Nomos server...[/yellow]")
+        finally:
+            if backend_proc.poll() is None:
+                backend_proc.terminate()
+                try:
+                    backend_proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    backend_proc.kill()
+    else:
+        console.print(f"[green][OK][/green] Opened Nomos Desktop window connected to existing server at {url}.")
 
 
 @app.command("serve")
