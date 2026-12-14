@@ -318,7 +318,8 @@ class AdapterHealth(BaseModel):
 
 
 class SettingsPayload(BaseModel):
-    active_adapter: Literal["offline", "bedrock", "openai", "ollama"] = "offline"
+    active_adapter: Literal["offline", "gemini", "bedrock", "openai", "ollama"] = "offline"
+    gemini_model: str = "gemini-2.5-flash-lite"
     bedrock_model_id: str = "anthropic.claude-3-5-sonnet-20241022-v2:0"
     openai_base_url: str = "https://api.openai.com/v1"
     openai_model: str = "gpt-4o-mini"

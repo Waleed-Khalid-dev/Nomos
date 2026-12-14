@@ -56,6 +56,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             className="h-9 appearance-none whitespace-nowrap rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] pl-3 pr-8 text-xs font-semibold text-[var(--text-primary)] focus:border-[#F27462] focus:outline-none cursor-pointer"
           >
             <option value="demo-support-agent">demo-support-agent</option>
+            <option value="gemini">Google Gemini (Live)</option>
             <option value="bedrock">Amazon Bedrock</option>
             <option value="openai">OpenAI-Compatible</option>
             <option value="ollama">Local Ollama</option>

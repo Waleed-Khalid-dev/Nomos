@@ -199,7 +199,8 @@ export interface HealthResponse {
 }
 
 export interface SettingsPayload {
-  active_adapter: 'offline' | 'bedrock' | 'openai' | 'ollama';
+  active_adapter: 'offline' | 'gemini' | 'bedrock' | 'openai' | 'ollama';
+  gemini_model: string;
   bedrock_model_id: string;
   openai_base_url: string;
   openai_model: string;

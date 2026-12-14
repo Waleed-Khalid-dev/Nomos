@@ -391,6 +391,7 @@ def save_settings(payload: SettingsPayload, request: Request) -> dict[str, Any]:
         state.reload_policy(new_yaml)
 
     # Apply non-secret runtime model settings to process env for adapters
+    os.environ["NOMOS_GEMINI_MODEL"] = payload.gemini_model
     os.environ["NOMOS_BEDROCK_MODEL_ID"] = payload.bedrock_model_id
     os.environ["OPENAI_BASE_URL"] = payload.openai_base_url
     os.environ["NOMOS_OPENAI_MODEL"] = payload.openai_model

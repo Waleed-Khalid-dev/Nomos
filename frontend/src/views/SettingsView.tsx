@@ -20,6 +20,7 @@ interface SettingsViewProps {
 export const SettingsView: React.FC<SettingsViewProps> = ({ onSettingsChanged }) => {
   const [settings, setSettings] = useState<SettingsPayload>({
     active_adapter: 'offline',
+    gemini_model: 'gemini-2.5-flash-lite',
     bedrock_model_id: 'anthropic.claude-3-5-sonnet-20241022-v2:0',
     openai_base_url: 'https://api.openai.com/v1',
     openai_model: 'gpt-4o-mini',
@@ -88,8 +89,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSettingsChanged })
 
   const adapterCards: { id: SettingsPayload['active_adapter']; title: string; subtitle: string }[] = [
     { id: 'offline', title: 'Offline Demo Agent', subtitle: 'Bundled demo-support-agent · Zero Wi-Fi, 100% deterministic' },
+    { id: 'gemini', title: 'Google Gemini (Free API)', subtitle: 'Live Gemini function-calling agent via GEMINI_API_KEY in .env' },
     { id: 'bedrock', title: 'Amazon Bedrock', subtitle: 'AWS bedrock-runtime Converse API via env vars (boto3)' },
-    { id: 'openai', title: 'OpenAI-Compatible', subtitle: 'OpenAI / Gemini / Groq / OpenRouter via OPENAI_API_KEY env' },
+    { id: 'openai', title: 'OpenAI-Compatible', subtitle: 'OpenAI / Groq / OpenRouter via OPENAI_API_KEY env' },
     { id: 'ollama', title: 'Local Ollama', subtitle: 'Local open-weight models via http://localhost:11434' },
   ];
 
@@ -197,7 +199,16 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSettingsChanged })
         )}
 
         {/* Non-Secret Model Identifiers */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-xs pt-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs pt-2">
+          <div>
+            <label className="block font-bold text-[var(--text-muted)] mb-1">Google Gemini Model</label>
+            <input
+              value={settings.gemini_model}
+              onChange={(e) => setSettings((s) => ({ ...s, gemini_model: e.target.value }))}
+              placeholder="gemini-2.5-flash-lite"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-[11px] text-[var(--text-primary)]"
+            />
+          </div>
           <div>
             <label className="block font-bold text-[var(--text-muted)] mb-1">Bedrock Model ID</label>
             <input

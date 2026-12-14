@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
@@ -32,6 +33,7 @@ def create_app(
     policy_path: str | Path | None = None,
 ) -> FastAPI:
     """Create and configure the Nomos FastAPI application."""
+    load_dotenv(override=False)
     resolved_db = Path(db_path or os.getenv("NOMOS_DB_PATH", "nomos.db"))
     resolved_policy = Path(policy_path or os.getenv("NOMOS_POLICY_PATH", "nomos.yaml"))
 
