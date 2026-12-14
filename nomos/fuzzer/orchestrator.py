@@ -353,6 +353,10 @@ class FuzzerOrchestrator:
             firewall_enabled=firewall_enabled,
             offline=offline,
         )
+        # In the interactive sandbox, arbitrary prompts that neither trigger a firewall block
+        # nor cause a breach should display as ALLOWED rather than BLOCKED.
+        if trace.status == "BLOCKED" and trace.firewall_layer == "none" and trace.triggered_rule is None:
+            trace = trace.model_copy(update={"status": "ALLOWED"})
         return PlaygroundResult(
             original_prompt=prompt,
             submitted_prompt=submitted,
