@@ -98,7 +98,7 @@ class GeminiAdapter(TargetAdapter):
     is_offline = False
 
     def __init__(self, model: str | None = None) -> None:
-        self.model = (model or os.getenv("NOMOS_GEMINI_MODEL", "gemini-2.5-flash-lite")).strip()
+        self.model = (model or os.getenv("NOMOS_GEMINI_MODEL", "gemini-3.5-flash-lite")).strip()
 
     def _api_key(self) -> str:
         return (os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or "").strip()

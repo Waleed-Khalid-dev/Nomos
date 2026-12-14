@@ -205,7 +205,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSettingsChanged })
             <input
               value={settings.gemini_model}
               onChange={(e) => setSettings((s) => ({ ...s, gemini_model: e.target.value }))}
-              placeholder="gemini-2.5-flash-lite"
+              placeholder="gemini-3.5-flash-lite"
               className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-[11px] text-[var(--text-primary)]"
             />
           </div>
