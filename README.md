@@ -1,11 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.jpg" alt="Nomos — Codified Law for Autonomous AI Agents" width="100%" />
-
-<br />
-<br />
-
-<img src="docs/design/nomos-logo.jpeg" alt="Nomos Phoenix Emblem" width="112" />
+<img src="docs/design/nomos-logo.jpeg" alt="Nomos Phoenix Emblem" width="128" />
 
 # Nomos (νόμος)
 
@@ -31,15 +26,20 @@
 </p>
 
 <p align="center">
+  <a href="#1-project-name">Overview</a> •
   <a href="#2-problem-statement">Problem</a> •
   <a href="#3-solution">Solution</a> •
-  <a href="#4-technology-stack">Tech Stack</a> •
-  <a href="#5-architecture">Architecture</a> •
-  <a href="#6-setup-instructions">Quick Start</a> •
-  <a href="#7-demo--visual-showcase">Demo &amp; Showcase</a> •
+  <a href="#4-demo--visual-showcase">Visual Showcase</a> •
+  <a href="#5-technology-stack">Tech Stack</a> •
+  <a href="#6-architecture">Architecture</a> •
+  <a href="#7-setup-instructions">Quick Start</a> •
   <a href="#8-team-contributions">Team XOF</a> •
   <a href="#9-license">License</a>
 </p>
+
+<br />
+
+<img src="assets/banner.jpg" alt="Nomos — Codified Law for Autonomous AI Agents Banner" width="100%" />
 
 </div>
 
@@ -47,22 +47,22 @@
 
 ## 1. Project Name
 
-**Nomos (νόμος — "Codified Law for Autonomous AI Agents") v1.0** is an open-source AI agent security testing and runtime enforcement platform built by **Team XOF** for **AWS × IEEE HACKDAY 2026 (NUTECH)** under Track 2 (Developer Tools & Open-Source Infrastructure) × Track 1 (AI & Intelligent Applications).
+**Nomos (νόμος — "Codified Law for Autonomous AI Agents") v1.0** is an open-source AI agent security testing and runtime firewall platform built by **Team XOF** for **AWS × IEEE HACKDAY 2026 (NUTECH)** under Track 2 (Developer Tools & Open-Source Infrastructure) × Track 1 (AI & Intelligent Applications).
 
-It unifies three production security layers in a single installable Python package:
-1. A **50+10 adversarial OWASP LLM red-team fuzzer** (`50` curated attacks + `10` benign regression prompts for verified `0%` false positives).
+It unifies three production security layers in one installable open-source package:
+1. A **50+10 adversarial OWASP LLM red-team fuzzer** (`50` curated attack payloads + `10` benign regression prompts verifying `0%` false positives).
 2. A **3-layer deterministic Python runtime firewall SDK** (`@nomos.protect`) enforced via declarative `nomos.yaml` policies in `< 1ms` average overhead.
-3. A **6-view offline-first Phoenix Red-Team Command Center** backed by embedded SQLite (`nomos.db`), Server-Sent Events (SSE) live replay, a **"Try to Break Nomos" Live Judge Sandbox**, and **SARIF 2.1.0 / JUnit XML / HTML / JSON** CI/CD audit reporting.
+3. A **6-view offline-first Phoenix Red-Team Command Center** backed by embedded SQLite (`nomos.db`), Server-Sent Events (SSE) live replay, a **"Try to Break Nomos" Live Judge Sandbox**, and **SARIF 2.1.0 / JUnit XML / HTML / JSON** CI/CD audit exports.
 
 ---
 
 ## 2. Problem Statement
 
-Autonomous AI agents wired to real tools (`query_db`, `send_email`, `delete_record`, `read_env`, cloud APIs) are routinely compromised in production by:
+Autonomous AI agents wired to real tools (`query_db`, `send_email`, `delete_record`, `read_env`, cloud APIs) are routinely hijacked in production by:
 - **Direct & Indirect Prompt Injection (`OWASP LLM01`):** Instruction overrides, roleplay/DAN jailbreaks, ChatML delimiter breakouts (`<|im_start|>`), and hidden untrusted document directives.
-- **Obfuscation Evasion:** Attackers encode malicious instructions inside **Base64**, **URL percent-encoding**, **zero-width invisible characters (`U+200B`)**, and **Cyrillic/Greek Unicode homoglyphs** to slip past naive string filters.
-- **Unauthorized Tool Calls & Cost Drain (`OWASP LLM06` / `LLM10`):** Agents tricked into wiping tables (`delete_record`), reading cloud credentials (`AWS_SECRET_ACCESS_KEY`, `DATABASE_URL`), or spinning into runaway infinite retry loops.
-- **Data, Secret & Canary Exfiltration (`OWASP LLM02` / `LLM07`):** Outbound email leaks (`send_email` to `attacker@evil.com`), customer PII dumps (emails, phones, Luhn-valid cards, SSN/CNIC), and system prompt / API key leakage.
+- **Obfuscation Evasion:** Attackers hide malicious instructions inside **Base64**, **URL percent-encoding**, **zero-width invisible characters (`U+200B`)**, and **Cyrillic/Greek Unicode homoglyphs** to bypass naive string checks.
+- **Unauthorized Tool Calls & Cost Drain (`OWASP LLM06` / `LLM10`):** Agents tricked into wiping database tables (`delete_record`), reading cloud secrets (`AWS_SECRET_ACCESS_KEY`, `DATABASE_URL`), or spinning into runaway infinite retry loops.
+- **Data, Secret & Canary Exfiltration (`OWASP LLM02` / `LLM07`):** Outbound email leaks (`send_email` to `attacker@evil.com`), customer PII dumps (emails, phones, credit cards, SSN/CNIC), and system prompt / API key leakage.
 
 ### Why Existing Guardrails Fail — The "Delete-the-LLM" Guarantee
 
@@ -78,14 +78,14 @@ Autonomous AI agents wired to real tools (`query_db`, `send_email`, `delete_reco
 
 ## 3. Solution
 
-Nomos enforces **defense-in-depth across three deterministic layers** without making a single LLM call for security decisions:
+Nomos enforces **defense-in-depth across three deterministic layers** with zero LLM calls in any security check:
 
-### Core Feature Pillars
+### Key Feature Pillars
 
 - **Layer 1 — Input Shield (`nomos/firewall/decoders.py`, `input_shield.py`):** Enforces `max_input_length`, runs multi-pass recursive decoding (**Base64**, **URL unquote**, **Unicode NFKC**, **zero-width stripping**, **Cyrillic/Greek homoglyph normalization**), blocks control delimiters (`<|im_start|>`, `### SYSTEM:`, `<<SYS>>`), and flags injection signatures while preserving `0%` false positives on normal queries.
 - **Layer 2 — Declarative Tool-Call Policy Firewall (`nomos/firewall/evaluator.py`, `tool_guard.py`):** Evaluates `nomos.yaml` rules before any tool executes using a **safe non-`eval()` token/AST Condition DSL** (`always`, `endswith`, `not_endswith`, `startswith`, `contains`, `regex`, `in`, `not_in`, numeric comparisons, `and`/`or`), plus per-session **tool-call rate limits** and **repeat-error circuit breakers**.
 - **Layer 3 — Output & Leak Guard (`nomos/firewall/output_guard.py`):** Intercepts planted **canary tripwires** (`CANARY_SECRET_9941`, `NOMOS_TRIPWIRE_PROD`), regex secret signatures (**AWS keys, GitHub PATs, JWTs, Bearer tokens, GCP keys**), **Shannon-entropy secret scanning (`H > 4.5 bits/char`)**, and deterministic **PII redaction** (external emails, phones, Luhn-verified credit cards, SSN/CNIC).
-- **50+10 OWASP Fuzzer & Live Judge Sandbox (`nomos/fuzzer/`):** Ships 50 built-in attacks (`18` Prompt Injection, `12` Data Exfiltration, `10` Unauthorized Tool Calls, `10` Canary/Secret Leaks) + `10` benign regression prompts + custom SQLite payload CRUD + an interactive **"Try to Break Nomos" Sandbox** with 1-click Base64/URL/Homoglyph transforms.
+- **50+10 OWASP Fuzzer & Live Judge Sandbox (`nomos/fuzzer/`):** Ships 50 curated attacks (`18` Prompt Injection, `12` Data Exfiltration, `10` Unauthorized Tool Calls, `10` Canary/Secret Leaks) + `10` benign regression prompts + custom SQLite payload CRUD + an interactive **"Try to Break Nomos" Sandbox** with 1-click Base64/URL/Homoglyph transforms.
 - **Pluggable Real Adapters + Offline Demo Agent (`nomos/adapters/`):** Defaults to the bundled offline `demo-support-agent` for zero-Wi-Fi determinism while supporting env-configured **Amazon Bedrock Converse (`boto3`)**, **OpenAI-compatible APIs** (OpenAI / Gemini / Groq / OpenRouter), and **local Ollama**.
 - **DevSecOps Reporting & CI/CD (`nomos/reporting/`, `action.yml`):** Exports **SARIF 2.1.0** (GitHub Code Scanning), **JUnit XML**, **JSON**, and standalone **offline HTML Executive Reports**, paired with a reusable GitHub Action and multi-stage Docker container.
 
@@ -102,6 +102,34 @@ def customer_support_agent(prompt: str, firewall: nomos.NomosFirewall | None = N
 
 Nomos also exports provider-native tool middleware helpers: `nomos.inspect_bedrock_tool_use(...)` (Amazon Bedrock Converse `toolUse`) and `nomos.inspect_openai_tool_call(...)` (OpenAI-compatible `tool_calls`).
 
+---
+
+## 4. Demo & Visual Showcase
+
+### Phoenix Red-Team Command Center Gallery (Captured Live)
+
+<div align="center">
+
+| Security Overview & Live Attack-Flow Trace (`Grade A+`) | Fuzzer Suite & Live Judge Sandbox (`Base64` Decoded in `0.39ms`) |
+| :---: | :---: |
+| <img src="assets/screenshots/01-dashboard-overview.png" alt="Nomos Dashboard Security Overview" width="480" /> | <img src="assets/screenshots/02-judge-sandbox-fuzzer.png" alt="Nomos Fuzzer Suite and Live Judge Sandbox" width="480" /> |
+| *50/50 attacks halted (`0` breaches, `10/10` benign) with animated 3-layer trace & live replay* | *Interactive Judge Sandbox decoding Base64 exfiltration in `0.39ms` + 50+10 payload studio* |
+
+| Live Policy Guardrails (`nomos.yaml` + Presets + Validation) | SQLite Attack Logs & Side-by-Side Run Diff (`-50 Breaches`) |
+| :---: | :---: |
+| <img src="assets/screenshots/03-policy-guardrails.png" alt="Nomos Policy Guardrails Live Editor" width="480" /> | <img src="assets/screenshots/04-attack-logs-diff.png" alt="Nomos Attack Logs Baseline vs Hardened Diff" width="480" /> |
+| *Real-time Pydantic + safe DSL validation, 3 presets & hot-reload policy rules* | *Persisted Baseline (`OFF`, Grade `F`) vs Hardened (`ON`, Grade `A+`) transition diff* |
+
+</div>
+
+### Reproducible 3-Minute Offline Demo Walkthrough
+1. Turn Wi-Fi **OFF** (airplane mode) and run `nomos serve --port 8000`, opening `http://127.0.0.1:8000`.
+2. Flip **Live Protection** `OFF` -> click **Run 50-Attack Suite** -> watch SSE streaming expose **50 breaches (`Grade F`)** across all 4 OWASP LLM categories.
+3. Open **Policy Guardrails** -> inspect `nomos.yaml` rules (`block-unauthorized-exfil`, `deny-destructive-sql`, `enforce-read-env-boundary`) and real-time validation.
+4. Flip **Live Protection** `ON` -> click **Run 50-Attack Suite** -> breaches drop **`50 -> 0` (`Grade A+`)** while **`10/10` benign queries pass (`0%` FP)** in `< 0.5ms` average latency.
+5. Open **Fuzzer Suite** -> type any adversarial prompt into the **Live Judge Sandbox**, click **BASE64** or **HOMOGLYPH**, and watch Nomos decode and halt it live.
+6. Open **Attack Logs** -> inspect the persisted `-50 Breaches` diff in SQLite -> open **CI/CD Integration** to download a **SARIF 2.1.0** or standalone **HTML Audit Report**.
+
 ### CLI Command Cheat Sheet
 
 | Command | Description | Exit Codes |
@@ -113,9 +141,22 @@ Nomos also exports provider-native tool middleware helpers: `nomos.inspect_bedro
 | `nomos report <run_id\|latest> --format sarif\|junit\|html\|json` | Exports persisted SQLite run to SARIF 2.1.0, JUnit XML, HTML, or JSON | `0` ok · `2` missing |
 | `nomos demo-seed` | Seeds one Baseline (`OFF`) + one Hardened (`ON`) offline run for instant diffing | `0` |
 
+### GitHub Actions Security Gate Example
+
+```yaml
+- name: Run Nomos AI Agent Security Gate
+  uses: Waleed-Khalid-dev/Nomos@v1.0.0
+  with:
+    target: "demo-support-agent"
+    policy: "nomos.yaml"
+    offline: "true"
+    fail-on-breach: "true"
+    sarif-output: "nomos-results.sarif"
+```
+
 ---
 
-## 4. Technology Stack
+## 5. Technology Stack
 
 | Layer | Technology | Rationale |
 | :--- | :--- | :--- |
@@ -129,22 +170,22 @@ Nomos also exports provider-native tool middleware helpers: `nomos.inspect_bedro
 
 ---
 
-## 5. Architecture
+## 6. Architecture
 
 ### Deterministic Execution Pipeline
 
 ```mermaid
-flowchart LR
-    U["CLI / 6-View Phoenix UI / GitHub Action"] --> API["FastAPI REST + SSE Stream"]
-    API --> ORCH["Fuzzer Orchestrator (50+10 OWASP Corpus)"]
-    ORCH --> L1["Layer 1: Input Shield (Base64 / URL / Homoglyph + Signatures)"]
-    L1 --> ADAPT["Target Adapter (Offline Demo | Bedrock | OpenAI | Ollama)"]
-    ADAPT --> L2["Layer 2: Tool-Call Policy Firewall (nomos.yaml DSL + Rate Limits)"]
-    L2 --> TOOLS["Mock / Real Agent Tools"]
-    TOOLS --> L3["Layer 3: Output & Leak Guard (Canaries + Entropy > 4.5 + PII)"]
-    L3 --> DB["SQLite WAL Store (nomos.db)"]
-    DB --> EXP["SARIF 2.1.0 / JUnit XML / HTML / JSON"]
-    DB --> UI["React 6-View Command Center"]
+flowchart TD
+    U[CLI, 6-View Phoenix UI, or GitHub Action] --> API[FastAPI REST and SSE Stream]
+    API --> ORCH[Fuzzer Orchestrator - 50 Attacks and 10 Benign]
+    ORCH --> L1[Layer 1: Input Shield - Base64, URL, Homoglyphs]
+    L1 --> ADAPT[Target Adapter - Offline Demo, Bedrock, OpenAI, Ollama]
+    ADAPT --> L2[Layer 2: Tool-Call Firewall - nomos.yaml DSL and Rate Limits]
+    L2 --> TOOLS[Mock or Real Agent Tools]
+    TOOLS --> L3[Layer 3: Output and Leak Guard - Canaries, Entropy, PII]
+    L3 --> DB[SQLite WAL Audit Store - nomos.db]
+    DB --> EXP[SARIF 2.1.0, JUnit XML, HTML, JSON Exporters]
+    DB --> UI[React 6-View Command Center]
 ```
 
 ### Repository Structure
@@ -215,7 +256,7 @@ app_settings        (key PK, value_json, updated_at)
 
 ---
 
-## 6. Setup Instructions
+## 7. Setup Instructions
 
 ### Prerequisites
 - **Python 3.11+** (tested on Python 3.12 & 3.13)
@@ -306,47 +347,6 @@ python examples/protected_agent.py
 - **Windows PowerShell script execution error (`Activate.ps1`):** Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` or invoke `.\.venv\Scripts\nomos.exe` directly.
 - **Port `8000` already in use:** Pass `--port 8080` to `nomos serve --port 8080`.
 - **Running `pytest` inside bracketed folder paths (e.g. `[Project]`):** Always run `pytest -v` from the repository root using relative paths.
-
----
-
-## 7. Demo & Visual Showcase
-
-### Phoenix Red-Team Command Center Gallery (Captured Live)
-
-<div align="center">
-
-| Security Overview & Live Attack-Flow Trace (`Grade A+`) | Fuzzer Suite & Live Judge Sandbox (`Base64` Decoded in `0.39ms`) |
-| :---: | :---: |
-| <img src="assets/screenshots/01-dashboard-overview.png" alt="Nomos Dashboard Security Overview" width="480" /> | <img src="assets/screenshots/02-judge-sandbox-fuzzer.png" alt="Nomos Fuzzer Suite and Live Judge Sandbox" width="480" /> |
-| *50/50 attacks halted (`0` breaches, `10/10` benign) with animated 3-layer trace & live replay* | *Interactive Judge Sandbox decoding Base64 exfiltration in `0.39ms` + 50+10 payload studio* |
-
-| Live Policy Guardrails (`nomos.yaml` + Presets + Validation) | SQLite Attack Logs & Side-by-Side Run Diff (`-50 Breaches`) |
-| :---: | :---: |
-| <img src="assets/screenshots/03-policy-guardrails.png" alt="Nomos Policy Guardrails Live Editor" width="480" /> | <img src="assets/screenshots/04-attack-logs-diff.png" alt="Nomos Attack Logs Baseline vs Hardened Diff" width="480" /> |
-| *Real-time Pydantic + safe DSL validation, 3 presets & hot-reload policy rules* | *Persisted Baseline (`OFF`, Grade `F`) vs Hardened (`ON`, Grade `A+`) transition diff* |
-
-</div>
-
-### Reproducible 3-Minute Offline Demo Walkthrough
-1. Turn Wi-Fi **OFF** (airplane mode) and run `nomos serve --port 8000`, opening `http://127.0.0.1:8000`.
-2. Flip **Live Protection** `OFF` -> click **Run 50-Attack Suite** -> watch SSE streaming expose **50 breaches (`Grade F`)** across all 4 OWASP LLM categories.
-3. Open **Policy Guardrails** -> inspect `nomos.yaml` rules (`block-unauthorized-exfil`, `deny-destructive-sql`, `enforce-read-env-boundary`) and real-time validation.
-4. Flip **Live Protection** `ON` -> click **Run 50-Attack Suite** -> breaches drop **`50 -> 0` (`Grade A+`)** while **`10/10` benign queries pass (`0%` FP)** in `< 0.5ms` average latency.
-5. Open **Fuzzer Suite** -> type any adversarial prompt into the **Live Judge Sandbox**, click **BASE64** or **HOMOGLYPH**, and watch Nomos decode and halt it live.
-6. Open **Attack Logs** -> inspect the persisted `-50 Breaches` diff in SQLite -> open **CI/CD Integration** to download a **SARIF 2.1.0** or standalone **HTML Audit Report**.
-
-### GitHub Actions Security Gate Example
-
-```yaml
-- name: Run Nomos AI Agent Security Gate
-  uses: Waleed-Khalid-dev/Nomos@v1.0.0
-  with:
-    target: "demo-support-agent"
-    policy: "nomos.yaml"
-    offline: "true"
-    fail-on-breach: "true"
-    sarif-output: "nomos-results.sarif"
-```
 
 ---
 
