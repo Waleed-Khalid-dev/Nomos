@@ -13,8 +13,8 @@ Nomos protects AI agents that can use tools (like sending emails, reading databa
 
 ### 2. Team Details
 - **Team Name:** Team XOF (Department of IT, Batch '24 — NUTECH)
-- **Waleed Khalid:** Built the core Python security engine (the 3-layer firewall, Base64/lookalike-letter decoder, safe rule checker, `@nomos.protect` Python plugin, 50-attack + 10-normal-query test suite, offline demo AI agent, optional AWS Bedrock/OpenAI/Ollama connectors, SQLite history & comparison database, report exporters, FastAPI server, terminal CLI, and automated tests).
-- **Nafees Aftab:** Designed the Phoenix visual identity and built the 6-screen user interface (Dashboard, Fuzzer Suite + Live Judge Sandbox, Live YAML Rule Editor, Attack Logs comparison screen, CI/CD export page, and Settings), the Electron desktop app experience, the GitHub Actions workflow, and the open-source documentation and demo flow.
+- **Waleed Khalid (Lead Architect & Full-Stack Engineer):** Designed and built the entire Nomos application end-to-end — the 3-layer Python firewall, Base64/lookalike-letter decoder, safe YAML rule checker, `@nomos.protect` Python plugin, 50-attack + 10-normal-query test suite, offline demo AI agent, live Google Gemini / AWS Bedrock / OpenAI / Ollama connectors, SQLite history & comparison database, SARIF/JUnit/HTML report exporters, FastAPI server, terminal CLI, the entire 6-screen Phoenix React UI (Dashboard, Fuzzer Suite + Live Judge Sandbox, Policy Guardrails, Attack Logs, CI/CD, Settings), the native Electron/Desktop launcher, GitHub Actions CI/CD workflow, Docker setup, and all 25 automated tests.
+- **Nafees Aftab (QA Support & Presentation):** Helped with manual UI testing, proofreading docs and submission text, checking hackathon rulebook criteria, and assisting with live demo preparation.
 
 ---
 

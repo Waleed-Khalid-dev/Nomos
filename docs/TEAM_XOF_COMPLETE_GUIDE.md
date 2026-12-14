@@ -235,7 +235,7 @@ If a judge asks *"how did you actually build X?"*, here are the crisp, honest an
 5. **"Does this only work on your fake demo agent?"**
    - *"No — the offline `demo-support-agent` is our built-in sandbox so judging never breaks on venue Wi-Fi. Under `nomos/adapters/`, we also implemented Amazon Bedrock Converse (`boto3`), OpenAI-compatible (OpenAI/Gemini/Groq), and local Ollama adapters, plus `@nomos.protect` wraps any Python agent function in 3 lines."*
 6. **"Why is there only one GitHub account on the commits?"**
-   - *"We pair-programmed together on one shared laptop during the 48-hour sprint so we could iterate faster without merge conflicts. Waleed led the Python firewall, SDK, fuzzer, SQLite, API, and CLI, while Nafees led the Phoenix UI design, 6-view frontend, Electron desktop experience, GitHub Actions, and docs — and we can both walk you through any file you pick."*
+   - *"Waleed led the full technical implementation across the Python firewall, SDK, fuzzer, live adapters, FastAPI backend, React UI, desktop launcher, and CI/CD on his machine, while Nafees supported manual QA testing, rulebook/doc proofreading, and pitch preparation — and we can walk you through the entire system live."*
 7. **"Did you use AI coding tools while building this?"**
    - *(Rulebook Page 9 explicitly lists AI-assisted dev tools under Permitted Practices!)* *"Yes, we used AI coding assistants to speed up scaffolding and boilerplate, while we designed the 3-layer deterministic architecture, wrote and verified the non-`eval` DSL and security rules, ran 24 automated tests, and tested every screen live."*
 8. **"How do you catch an API key whose format you've never seen before?"**

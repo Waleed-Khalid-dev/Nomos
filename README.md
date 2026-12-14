@@ -366,8 +366,8 @@ Built by **Team XOF** (NUTECH — Department of Information Technology, Batch '2
 
 | Team Member | Role & Architectural Ownership |
 | :--- | :--- |
-| **Waleed Khalid** | Core 3-Layer Deterministic Firewall Engine (`decoders`, `input_shield`, `tool_guard`, `output_guard`), safe non-`eval` Condition DSL, `@nomos.protect` Python SDK, 50+10 OWASP Fuzzer Corpus, offline & live Target Adapters (Bedrock / OpenAI / Ollama), SQLite WAL Audit Store & Run Diff Engine, SARIF 2.1.0 / JUnit / HTML Exporters, FastAPI REST+SSE Backend, Typer+Rich CLI, Docker & `pytest` acceptance suite |
-| **Nafees Aftab** | Visual Brand Direction & Phoenix UI Design System (`dashboard-mockup-light.jpeg`), 6-View React + TypeScript + Tailwind Command Center (`Dashboard`, `Fuzzer Suite`, `Policy Guardrails`, `Attack Logs`, `CI/CD Integration`, `Settings`), Live Judge Sandbox UX, reusable GitHub Action (`action.yml`) & CI workflows, Open-Source documentation (`README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md`), and live demonstration rehearsal |
+| **Waleed Khalid** | **Lead Architect & Full-Stack Engineer** — Designed and implemented the entire Nomos platform end-to-end: 3-Layer Deterministic Firewall Engine (`decoders`, `input_shield`, `tool_guard`, `output_guard`), safe non-`eval` Condition DSL, `@nomos.protect` Python SDK, 50+10 OWASP Fuzzer Corpus, offline & live Target Adapters (Google Gemini / Amazon Bedrock / OpenAI / Ollama), SQLite WAL Audit Store & Run Diff Engine, SARIF 2.1.0 / JUnit / HTML Exporters, FastAPI REST+SSE Backend, Typer+Rich CLI, 6-View React + TypeScript + Tailwind Phoenix Command Center (`Dashboard`, `Fuzzer Suite + Live Judge Sandbox`, `Policy Guardrails`, `Attack Logs`, `CI/CD Integration`, `Settings`), Native Desktop / Electron Launcher (`desktop/`, `nomos desktop`), reusable GitHub Action (`action.yml`), Docker packaging, and the full 25-test `pytest` suite |
+| **Nafees Aftab** | **QA Support, Documentation Proofreading & Presentation** — Assisted with manual UI smoke-testing, proofreading README and submission copy, collecting hackathon rulebook requirements, and coordinating live pitch/demo logistics |
 
 ---
 
