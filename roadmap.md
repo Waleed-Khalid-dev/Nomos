@@ -8,6 +8,7 @@
 > **Freeze Target:** December 15, 2026 at 08:00 AM | **Live Evaluation:** December 15, 2026 at 10:00 AM  
 > **Source PRD:** [`docs/prd/Nomos_PRD_v1.0.md`](docs/prd/Nomos_PRD_v1.0.md)  
 > **Official Rule Book:** [`docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md`](docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md)  
+> **README Craft Spec (MANDATORY for Step 12):** [`docs/README_CRAFT_SPEC.md`](docs/README_CRAFT_SPEC.md)  
 > **Design Assets:** [`docs/design/nomos-logo.jpeg`](docs/design/nomos-logo.jpeg), [`docs/design/dashboard-mockup-light.jpeg`](docs/design/dashboard-mockup-light.jpeg)
 
 This document is the complete, self-contained engineering specification and step-by-step build sequence for **Nomos v1.0**. Any developer or AI coding agent can execute Steps 0 through 12 in order to produce the complete, verified open-source release without needing external clarification.
@@ -20,12 +21,12 @@ This document is the complete, self-contained engineering specification and step
 
 | Phase | Target Window (PKT) | Deliverable | Status |
 | :--- | :--- | :--- | :---: |
-| **Bootstrap** | Dec 14, 14:40 – 15:35 | Folder structure, design assets, `.gitignore`, `.env.example`, `roadmap.md`, GitHub `origin` | `[x] DONE` |
-| **Step 0 – 2** | Dec 14, 15:35 – 17:30 | `pyproject.toml`, `nomos.yaml` + safe DSL + presets, 3-Layer Firewall Engine + tests | `[ ] NEXT` |
-| **Step 3 – 5** | Dec 14, 17:30 – 19:30 | `@nomos.protect` SDK, Offline Demo + Bedrock/OpenAI/Ollama adapters, 50+10 Fuzzer (Gates G1–G5 green!) | `[ ] PENDING` |
-| **Step 6 – 9** | Dec 14, 19:30 – 22:00 | SQLite WAL store + Diff Engine, SARIF/JUnit/HTML Exporters, FastAPI + SSE + Judge Playground, Typer CLI | `[ ] PENDING` |
-| **Step 10** | Dec 14, 22:00 – Dec 15, 02:30 | Full 6-View React Command Center (Phoenix Light + Dark Ops toggle, live SSE, Judge Sandbox, Run Diff) | `[ ] PENDING` |
-| **Step 11 – 12** | Dec 15, 02:30 – 06:30 | GitHub Action (`action.yml`), Docker, full `pytest` + `npm run build`, 10-section `README.md`, MIT `LICENSE`, secret audit | `[ ] PENDING` |
+| **Bootstrap** | Dec 14, 14:40 – 18:20 | Folder structure, design assets, `.gitignore`, `.env.example`, rulebook MD, `README_CRAFT_SPEC.md`, `roadmap.md`, GitHub `origin` | `[x] DONE` |
+| **Step 0 – 2** | Dec 14, 18:20 – 19:45 | `pyproject.toml`, `nomos.yaml` + safe DSL + presets, 3-Layer Firewall Engine + tests | `[ ] NEXT` |
+| **Step 3 – 5** | Dec 14, 19:45 – 21:15 | `@nomos.protect` SDK, Offline Demo + Bedrock/OpenAI/Ollama adapters, 50+10 Fuzzer (Gates G1–G5 green!) | `[ ] PENDING` |
+| **Step 6 – 9** | Dec 14, 21:15 – 23:30 | SQLite WAL store + Diff Engine, SARIF/JUnit/HTML Exporters, FastAPI + SSE + Judge Playground, Typer CLI | `[ ] PENDING` |
+| **Step 10** | Dec 14, 23:30 – Dec 15, 03:30 | Full 6-View React Command Center (Phoenix Cream + Midnight toggle, live SSE, Judge Sandbox, Run Diff) | `[ ] PENDING` |
+| **Step 11 – 12** | Dec 15, 03:30 – 07:00 | GitHub Action (`action.yml`), Docker, `pytest` + `npm run build`, Banner + Live Screenshots + Merged `/readme`+`/readme-craftsman` 10-section `README.md`, OSS files, Submission Pack | `[ ] PENDING` |
 | **Freeze & Rehearsal** | Dec 15, 07:00 – 09:30 | Hard code freeze (08:00 AM), airplane-mode stress test, 3 timed 3-minute demos, tag `v1.0.0` | `[ ] PENDING` |
 
 ---
@@ -106,10 +107,14 @@ Nomos/
 ├── docs/
 │   ├── prd/Nomos_PRD_v1.0.md                   # Original PRD v1.0
 │   ├── rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md # Official hackathon rule book & 100-mark rubric
+│   ├── README_CRAFT_SPEC.md                    # Permanent merged /readme + /readme-craftsman + Rulebook README spec
 │   ├── submission/SUBMISSION_FORM.md           # [Step 12, M2] Pre-written answers for all 10 Dec 15 form fields
 │   └── design/
 │       ├── nomos-logo.jpeg                     # Phoenix brand logo
 │       └── dashboard-mockup-light.jpeg         # Signature Warm Cream + Midnight Navy + Coral UI design
+├── assets/                                     # [Step 12, M2] README Hero Banner + live UI screenshots
+│   ├── banner.png                              # 16:9 Phoenix GitHub Hero Banner & Social Preview
+│   └── screenshots/                            # 4 live Phoenix UI screenshots for 2x2 Visual Showcase gallery
 ├── nomos/                                      # Python package
 │   ├── __init__.py                             # [Step 3,  M1] Public exports: protect, NomosFirewall, __version__
 │   ├── models.py                               # [Step 1,  M1] Shared Pydantic v2 schemas (Policy, Trace, Run, Payload)
@@ -789,7 +794,9 @@ Execute each step in exact sequence. Do not advance until the step's verificatio
   - `THIRD_PARTY_NOTICES.md` — Complete dependency license attribution table (FastAPI/MIT, Pydantic/MIT, Typer/MIT, Rich/MIT, PyYAML/MIT, httpx/BSD-3, React/MIT, Vite/MIT, Tailwind CSS/MIT, Lucide/ISC, OWASP LLM Top 10/CC BY-SA 4.0) directly fulfilling Rule 4.3 & 6.5.
   - `.github/pull_request_template.md` and `.github/ISSUE_TEMPLATE/bug_report.md` — Production OSS repository polish.
   - `docs/submission/SUBMISSION_FORM.md` — Ready-to-paste answers for all **10 mandatory Dec 15 submission form fields** (Rulebook Section 7), including honest AWS & AI-assisted tooling explanation.
-  - `README.md` — Strictly implementing all **10 canonical AWS × IEEE HACKDAY 2026 sections**:
+  - `assets/banner.png` — Generate a 16:9 Phoenix-branded GitHub Hero Banner / Social Preview card (`#0B1628` navy + `#F27462` coral + `#FDF5EE` cream) via `image-generator`.
+  - `assets/screenshots/*.png` — Capture 4 crisp live screenshots from the running Phoenix Command Center (Dashboard Overview, SSE Replay + Judge Sandbox, Policy Guardrails YAML Editor, Attack Logs Diff + CI/CD).
+  - `README.md` — **MANDATORY:** Strictly follow [`docs/README_CRAFT_SPEC.md`](docs/README_CRAFT_SPEC.md), merging `/readme-craftsman` (Hero Banner, Phoenix logo, flat-square Shields.io badges, 2×2 Visual Showcase gallery, SDK/CLI blueprints), `/readme` (codebase-verified directory tree, lifecycle, SQLite schema, env tables, Docker deploy, testing, troubleshooting), AND all **10 canonical AWS × IEEE HACKDAY 2026 sections**:
     1. Project Name
     2. Problem Statement
     3. Solution
