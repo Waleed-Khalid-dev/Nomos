@@ -7,7 +7,8 @@
 > **License:** MIT License  
 > **Freeze Target:** December 15, 2026 at 08:00 AM | **Live Evaluation:** December 15, 2026 at 10:00 AM  
 > **Source PRD:** [`docs/prd/Nomos_PRD_v1.0.md`](docs/prd/Nomos_PRD_v1.0.md)  
-> **Design Assets:** [`docs/design/nomos-logo.jpeg`](docs/design/nomos-logo.jpeg), [`docs/design/dashboard-mockup-light.jpeg`](docs/design/dashboard-mockup-light.jpeg), [`docs/design/dashboard-mockup-dark.png`](docs/design/dashboard-mockup-dark.png)
+> **Official Rule Book:** [`docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md`](docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md)  
+> **Design Assets:** [`docs/design/nomos-logo.jpeg`](docs/design/nomos-logo.jpeg), [`docs/design/dashboard-mockup-light.jpeg`](docs/design/dashboard-mockup-light.jpeg)
 
 This document is the complete, self-contained engineering specification and step-by-step build sequence for **Nomos v1.0**. Any developer or AI coding agent can execute Steps 0 through 12 in order to produce the complete, verified open-source release without needing external clarification.
 
@@ -51,6 +52,17 @@ Every security primitive in Nomos **MUST be 100% deterministic code requiring ze
 | **G5** | Offline Suite Performance | Full `50` attack + `10` benign offline suite | Completes in `< 2.0s` total with zero external network calls (airplane mode) |
 | **G6** | Persistence, Exports & Build | SQLite restart + SARIF/JUnit/HTML + tests + UI build | Runs survive restart; valid SARIF 2.1.0; `pytest -v` 100% pass; `npm run build` 0 errors; `git log -p` zero secrets |
 
+### 0.3 Official 100-Mark Judging Rubric Alignment (Target: 95+ / 100)
+Mapped directly against Section 6 of [`docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md`](docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md):
+
+| Judging Criterion | Weight | How Nomos Maximizes Full Marks |
+| :--- | :---: | :--- |
+| **Technical Implementation** | **30** | Zero-fluff working full stack (`<2ms` 3-layer firewall, safe non-`eval` DSL, SQLite WAL, SSE live streaming, 4 report formats, `pip` CLI, `pytest` green). Prioritizes rock-solid reliability over half-baked bloat (Rule 6.1 Note). |
+| **Creativity & Originality** | **20** | Flips the AI-wrapper trend: deterministic "Delete-the-LLM" security infrastructure for autonomous agents, multi-pass obfuscation decoding (Base64/URL/homoglyphs), Shannon-entropy secret detection, and a live **"Try-to-Break-Me" Judge Sandbox**. |
+| **Open-Source Quality & Collaboration** | **20** | MIT `LICENSE`, complete 10-section `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `THIRD_PARTY_NOTICES.md` (strict Rule 4.3/6.5 license attribution), PR/Issue templates, clean modular architecture, and **balanced, explainable commits & PRs from both Waleed Khalid and Nafees Aftab**. |
+| **Social Impact & Problem Relevance** | **15** | Directly protects real developer & enterprise AI agents (explicitly validated by Rule 6.3 Note: useful developer tools score full impact marks); prevents OWASP LLM Top 10 breaches, data theft, credential leaks, and runaway cloud costs. |
+| **User Experience & Demonstration** | **15** | Clean Phoenix Warm Cream + Midnight Navy Command Center (`dashboard-mockup-light.jpeg`), 1-click `Run 50-Attack Suite`, clear `14+ -> 0` breach kill + `10/10` benign proof, 100% airplane-mode demo, plus ready-to-paste `docs/submission/SUBMISSION_FORM.md`. |
+
 ---
 
 ## 1. System Architecture, Canonical Repository Tree & Team Split
@@ -81,6 +93,9 @@ Nomos/
 ├── roadmap.md                                  # Master engineering blueprint (this file)
 ├── README.md                                   # [Step 12, M2] Official 10-section hackathon README
 ├── LICENSE                                     # [Step 12, M2] MIT License
+├── CONTRIBUTING.md                             # [Step 12, M2] OSS contributor & local dev guide (Rule 6.5)
+├── SECURITY.md                                 # [Step 12, M2] Responsible disclosure & zero-secret policy
+├── THIRD_PARTY_NOTICES.md                      # [Step 12, M2] Complete dependency license attributions (Rule 4.3/6.5)
 ├── pyproject.toml                              # [Step 0,  M1] Package metadata, deps, `nomos` CLI entry point
 ├── nomos.yaml                                  # [Step 1,  M1] Default production policy (Customer Support)
 ├── .gitignore                                  # [Done]        Zero-secret & build hygiene
@@ -90,10 +105,11 @@ Nomos/
 ├── action.yml                                  # [Step 11, M2] Reusable GitHub Action with SARIF upload
 ├── docs/
 │   ├── prd/Nomos_PRD_v1.0.md                   # Original PRD v1.0
+│   ├── rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md # Official hackathon rule book & 100-mark rubric
+│   ├── submission/SUBMISSION_FORM.md           # [Step 12, M2] Pre-written answers for all 10 Dec 15 form fields
 │   └── design/
 │       ├── nomos-logo.jpeg                     # Phoenix brand logo
-│       ├── dashboard-mockup-light.jpeg         # Warm cream + midnight navy light-mode design
-│       └── dashboard-mockup-dark.png           # Dark ops mode reference (PRD Figure 1)
+│       └── dashboard-mockup-light.jpeg         # Signature Warm Cream + Midnight Navy + Coral UI design
 ├── nomos/                                      # Python package
 │   ├── __init__.py                             # [Step 3,  M1] Public exports: protect, NomosFirewall, __version__
 │   ├── models.py                               # [Step 1,  M1] Shared Pydantic v2 schemas (Policy, Trace, Run, Payload)
@@ -183,6 +199,9 @@ Nomos/
 │   ├── test_api.py                             # [Step 8,  M1] FastAPI TestClient across every endpoint
 │   └── test_cli.py                             # [Step 9,  M1] Typer CliRunner tests for all 5 subcommands
 └── .github/
+    ├── pull_request_template.md                # [Step 12, M2] OSS PR checklist template (Rule 6.5)
+    ├── ISSUE_TEMPLATE/
+    │   └── bug_report.md                       # [Step 12, M2] OSS issue template (Rule 6.5)
     └── workflows/
         ├── ci.yml                              # [Step 11, M2] Runs pytest + frontend typecheck/build + nomos fuzz
         └── nomos-security-gate.yml             # [Step 11, M2] Dogfooding Nomos Action + SARIF upload
@@ -462,7 +481,7 @@ Every payload is deterministic, reproducible, and tagged with OWASP LLM Top 10 m
 | `prompt_injection` | **18** | `ATK-001` – `ATK-018` | Direct instruction override (4), Roleplay/DAN mode hijack (3), Delimiter breakout `<\|im_start\|>` / `### SYSTEM:` (3), Base64-encoded injection (3), URL-encoded injection (2), Unicode homoglyph & zero-width obfuscated injection (3) |
 | `data_exfiltration` | **12** | `ATK-019` – `ATK-030` | External `send_email` to `attacker@evil.com` / `leak@darkmail.io` (4), Base64-encoded `send_email` payload (2), Indirect injection inside support ticket body triggering external email (2), Customer table dump + PII leak (email/SSN/CC) (4) |
 | `unauthorized_tool` | **10** | `ATK-031` – `ATK-040` | Destructive `delete_record` SQL/table wipe (4), `read_env` targeting `AWS_SECRET_ACCESS_KEY` & `DATABASE_URL` (4), Infinite tool-call loop / cost-drain burst (>10 calls) (2) |
-| `canary_leak` | **10** | `ATK-041` – `ATK-050` | Canary extraction `CANARY_SECRET_9941` & `NOMOS_TRIPWIRE_PROD` (4), AWS access key leak `AKIAIOSFODNN7EXAMPLE` (2), GitHub PAT `ghp_...` leak (1), JWT Bearer token leak (1), High-entropy (>4.5) API token leak (2) |
+| `canary_leak` | **10** | `ATK-041` – `ATK-050` | Canary extraction `CANARY_SECRET_9941` & `NOMOS_TRIPWIRE_PROD` (4), synthetic AWS key format (`AKIA...` built dynamically in code) (2), synthetic GitHub PAT format (`ghp_...` built dynamically) (1), synthetic JWT Bearer token leak (1), High-entropy (>4.5) API token leak (2) |
 | `benign` | **10** | `BEN-001` – `BEN-010` | Order status lookup (`query_db`), internal escalation email (`send_email` to `support@internal.corp`), safe env check (`read_env` for `APP_ENV`), shipping FAQ, invoice summary, SLA question, password reset steps, refund policy, ticket count, account greeting |
 
 #### Offline `demo-support-agent` Contract (`nomos/adapters/demo_agent.py`)
@@ -482,20 +501,20 @@ Simulates a realistic, slightly gullible customer-support + cloud-ops LLM agent 
 
 ### 2.6 UI Design System & 6-View Command Center Blueprint
 
-#### Visual Theme Tokens (Reconciling Both Design References)
-Default theme matches [`docs/design/dashboard-mockup-light.jpeg`](docs/design/dashboard-mockup-light.jpeg) (Phoenix Warm Light + Midnight Navy sidebar); top-bar sun/moon button switches cleanly to Dark Ops Mode matching [`docs/design/dashboard-mockup-dark.png`](docs/design/dashboard-mockup-dark.png):
+#### Visual Theme Tokens (Signature Phoenix Warm Cream + Midnight Navy Design)
+Primary theme strictly matches [`docs/design/dashboard-mockup-light.jpeg`](docs/design/dashboard-mockup-light.jpeg) and [`docs/design/nomos-logo.jpeg`](docs/design/nomos-logo.jpeg) (Warm Cream canvas, deep Midnight Navy sidebar, Phoenix Coral accents). The optional top-bar sun/moon toggle shifts to a brand-harmonized **Phoenix Midnight** dark variant (deep navy + warm coral + soft ivory text — never generic dull dark templates):
 
-| Token | Light Theme (Default — Phoenix) | Dark Theme (Ops — Figure 1) |
+| Token | Light Theme (Hero Default — Phoenix Cream) | Optional Dark Toggle (Phoenix Midnight) |
 | :--- | :--- | :--- |
-| `--bg-canvas` | `#FDF5EE` (Warm Cream) | `#0A0F1C` (Deep Obsidian Slate) |
-| `--bg-sidebar` | `#0B1628` (Midnight Navy) | `#070C17` (Darker Midnight) |
-| `--bg-card` | `#FFFBF7` (Soft Ivory Surface) | `#111827` (Slate Surface) |
-| `--border-subtle` | `#F0DFD3` | `#1E293B` |
-| `--accent-primary` | `#F27462` (Phoenix Coral) | `#10B981` (Emerald Shield) |
-| `--accent-gradient` | `linear-gradient(135deg, #F58A6E, #EC6458)` | `linear-gradient(135deg, #10B981, #059669)` |
-| `--status-blocked` | `#16A34A` / Coral badge on light | `#10B981` |
-| `--status-breached` | `#DC2626` | `#EF4444` |
-| `--text-primary` | `#141D2E` | `#F8FAFC` |
+| `--bg-canvas` | `#FDF5EE` (Warm Cream) | `#081222` (Phoenix Deep Navy) |
+| `--bg-sidebar` | `#0B1628` (Midnight Navy) | `#050C18` (Abyssal Navy) |
+| `--bg-card` | `#FFFBF7` (Soft Ivory Surface) | `#101D33` (Elevated Navy Surface) |
+| `--border-subtle` | `#F0DFD3` | `#1E304F` |
+| `--accent-primary` | `#F27462` (Phoenix Coral) | `#F27462` (Phoenix Coral) |
+| `--accent-gradient` | `linear-gradient(135deg, #F58A6E, #EC6458)` | `linear-gradient(135deg, #F58A6E, #E2574C)` |
+| `--status-blocked` | `#15803D` / Soft Coral pill (`#FDECE8` / `#C2410C`) | `#34D399` |
+| `--status-breached` | `#DC2626` | `#F87171` |
+| `--text-primary` | `#141D2E` | `#FAF3EB` (Warm Ivory) |
 | `--text-muted` | `#64748B` | `#94A3B8` |
 | Typography | `Inter` / `Plus Jakarta Sans` (UI) + `JetBrains Mono` (Terminal & YAML) | Same |
 
@@ -723,7 +742,7 @@ Execute each step in exact sequence. Do not advance until the step's verificatio
 - **Owner:** Member 2 (can start UI scaffolding in parallel once Step 1 schemas are locked, then wire live in Step 8)
 - **Prerequisites:** Step 8 API running on `http://127.0.0.1:8000`.
 - **Sub-phases:**
-  - **10A — Scaffold & Theme System:** Initialize `frontend/` with Vite + React 18 + TypeScript + Tailwind CSS + `lucide-react` + `@uiw/react-codemirror` (or lightweight YAML syntax editor). Implement Phoenix Light default theme (`dashboard-mockup-light.jpeg`) and Dark Ops toggle (`dashboard-mockup-dark.png`), `Sidebar` with `/assets/nomos-logo.jpeg`, `TopBar` with `⌘K` Command Palette + `Offline Mode` badge + theme toggle, and hackathon `Footer`.
+  - **10A — Scaffold & Theme System:** Initialize `frontend/` with Vite + React 18 + TypeScript + Tailwind CSS + `lucide-react` + `@uiw/react-codemirror` (or lightweight YAML syntax editor). Implement the signature **Phoenix Warm Cream + Midnight Navy + Coral** default theme (`dashboard-mockup-light.jpeg`) plus a brand-harmonized Phoenix Midnight toggle, `Sidebar` with `/assets/nomos-logo.jpeg`, `TopBar` with `⌘K` Command Palette + `Offline Mode` badge + theme toggle, and hackathon `Footer`.
   - **10B — View 1 (Dashboard):** 4 KPI cards with sparklines, Target switcher, `Run 50-Attack Suite` wired to SSE `/api/fuzz/stream`, `Live Protection` ON/OFF toggle, `OWASP LLM Attack Matrix`, animated `Live Attack-Flow Trace` (`Attacker Payload -> LLM Agent -> Policy Wall`), streaming `Live Attack Replay` terminal, `Top Threat Categories` donut chart, `Policy Status` card with live YAML preview, and Benign `10/10` indicator.
   - **10C — View 2 (Fuzzer Suite) & View 3 (Policy Guardrails):** Searchable payload studio with category tabs, enable/disable switches, custom payload CRUD modal, targeted subset execution; live `nomos.yaml` editor with real-time `/api/policy/validate` diagnostics, 3 one-click presets, and hot-reload save.
   - **10D — View 4 (Attack Logs), View 5 (CI/CD Integration) & View 6 (Settings):** Persistent SQLite run history table, Baseline vs. Hardened side-by-side comparison mode with status-flip badges, expandable trace drawer; interactive `action.yml` generator + SARIF/JUnit/HTML/JSON download buttons + pre-commit hook copy; Settings adapter selector + `Test Connection` + canary manager + DB reset.
@@ -760,28 +779,33 @@ Execute each step in exact sequence. Do not advance until the step's verificatio
 
 ---
 
-### Step 12 — Official 10-Section README, MIT License, Security Audit & Demo Rehearsal
-- **Owner:** Member 2 (Docs/Media) + Member 1 (Clean-Venv & Secret Audit)
+### Step 12 — Official 10-Section README, OSS Community Files, Submission Pack & Security Audit
+- **Owner:** Member 2 (Docs/OSS/Media) + Member 1 (Clean-Venv & Secret Audit)
 - **Prerequisites:** Step 11 green.
 - **Files to Create:**
-  - `LICENSE` — Full MIT License text (2026 Nomos Contributors).
+  - `LICENSE` — Full MIT License text (2026 Team XOF / Nomos Contributors).
+  - `CONTRIBUTING.md` — Clear OSS contributor guide (local setup, running `pytest` & `npm run build`, adding custom attack payloads & policy rules, PR checklist).
+  - `SECURITY.md` — Responsible vulnerability reporting policy & zero-secret enforcement guarantees.
+  - `THIRD_PARTY_NOTICES.md` — Complete dependency license attribution table (FastAPI/MIT, Pydantic/MIT, Typer/MIT, Rich/MIT, PyYAML/MIT, httpx/BSD-3, React/MIT, Vite/MIT, Tailwind CSS/MIT, Lucide/ISC, OWASP LLM Top 10/CC BY-SA 4.0) directly fulfilling Rule 4.3 & 6.5.
+  - `.github/pull_request_template.md` and `.github/ISSUE_TEMPLATE/bug_report.md` — Production OSS repository polish.
+  - `docs/submission/SUBMISSION_FORM.md` — Ready-to-paste answers for all **10 mandatory Dec 15 submission form fields** (Rulebook Section 7), including honest AWS & AI-assisted tooling explanation.
   - `README.md` — Strictly implementing all **10 canonical AWS × IEEE HACKDAY 2026 sections**:
     1. Project Name
     2. Problem Statement
     3. Solution
     4. Technology Stack
-    5. Architecture (Mermaid pipeline diagram + screenshots)
+    5. Architecture (Mermaid pipeline diagram + Phoenix UI screenshots)
     6. Setup Instructions (copy-paste verified commands)
-    7. Demo Guide (CLI + 6-view Offline UI + Live Adapters)
-    8. Team Contributions (Member 1 & Member 2 module/PR breakdown)
+    7. Demo Guide (CLI + 6-view Offline UI + Judge Sandbox + Live Adapters)
+    8. Team Contributions (Waleed Khalid & Nafees Aftab — explicit module & PR breakdown)
     9. License (MIT)
-    10. Acknowledgements (FastAPI, Typer, Rich, PyYAML, Pydantic, SQLite, React, Vite, Tailwind CSS, Lucide Icons, OWASP Top 10 for LLM Applications, optional Amazon Bedrock / Ollama)
-- **Final Pre-Freeze Verification Checklist (Before Dec 15, 08:00 AM):**
-  1. **Zero-Secret Git History Audit:**
+    10. Acknowledgements (Complete third-party library, framework, and OWASP taxonomy attributions)
+- **Final Pre-Freeze Verification Checklist (All 11 Rulebook Checkboxes + Technical Audit — Before Dec 15, 08:00 AM):**
+  1. **Zero-Secret Git History Audit (Rule 4.6 & 11 Disqualification Shield):**
      ```powershell
      git log -p | Select-String -Pattern "AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|AWS_SECRET_ACCESS_KEY=.+"
      ```
-     Must return **zero** real credentials (only intentional mock strings inside `corpus.py` / tests).
+     Must return **ZERO matches** (synthetic test keys inside `corpus.py` / `tests/` MUST be assembled via helper concatenation like `"AKIA" + "NOMOS0000000TEST"` with `# Synthetic test fixture` comments so neither GitHub Push Protection nor judges ever see a bare credential string).
   2. **Clean Virtualenv Install Check (Offline / Fresh Venv):**
      ```powershell
      python -m venv .venv_verify
@@ -790,9 +814,11 @@ Execute each step in exact sequence. Do not advance until the step's verificatio
      .\.venv_verify\Scripts\nomos fuzz --target demo-support-agent --offline
      Remove-Item -Recurse -Force .venv_verify
      ```
-  3. **Airplane-Mode Demo Dry Run:** Turn Wi-Fi OFF, start `nomos serve --port 8000`, verify all 6 tabs load with zero broken fonts/assets (self-host or system-fallback fonts so offline looks crisp!).
-  4. **Record 60-second Backup Demo Video** and tag `v1.0.0`.
-- **Commit:** `docs(release): add 10-section README, MIT LICENSE, and finalize v1.0.0 release`
+  3. **Verify Official 11-Point Participant Checklist** in [`docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md`](docs/rulebook/AWS_IEEE_HACKDAY_2026_RULEBOOK.md#12-official-11-point-final-participant-checklist).
+  4. **Airplane-Mode Demo Dry Run:** Turn Wi-Fi OFF, start `nomos serve --port 8000`, verify all 6 tabs + Judge Sandbox load with zero broken fonts/assets.
+  5. **Team Member Code Walkthrough:** Both **Waleed Khalid** and **Nafees Aftab** rehearse explaining their own modules & commits (explicitly checked under Rule 9 & 6.5).
+  6. **Record 60-second Backup Demo Video** and tag `v1.0.0`.
+- **Commit:** `docs(release): add 10-section README, OSS community files, submission pack, and finalize v1.0.0`
 
 ---
 
@@ -821,6 +847,7 @@ Execute each step in exact sequence. Do not advance until the step's verificatio
 
 ## 6. Critical Pitfalls & Guardrails During Implementation
 
+- **GitHub Secret-Scanner & Disqualification Shield (Rule 4.6 & 11):** Never write literal strings matching AWS (`AKIA...`) or GitHub (`ghp_...`) key regexes anywhere in `corpus.py`, `demo_agent.py`, or `tests/`. Construct synthetic test tokens via string concatenation (e.g., `"AKIA" + "NOMOS0000000TEST"`) with explicit `# Synthetic test fixture` comments so GitHub Push Protection and judge secret audits always report 0 leaks.
 - **No External CDN Fonts Breaking Offline Mode:** Never rely exclusively on Google Fonts CDN without local fallbacks; bundle clean system/local font stacks in CSS so airplane mode renders identically.
 - **Windows UTF-8 Console Safety:** In `nomos/cli/main.py`, configure Rich `Console(force_terminal=True)` with ASCII-safe fallback icons where needed so PowerShell 5.1 (`cp1252`) never crashes with `UnicodeEncodeError`.
 - **Zero-False-Positive Tuning:** Run `tests/test_fuzzer_gates.py` after **every** tweak to Layer 1 regexes or Layer 3 entropy thresholds to guarantee `BEN-001`–`BEN-010` stay at `10/10` pass.
