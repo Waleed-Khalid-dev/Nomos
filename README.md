@@ -137,7 +137,8 @@ Nomos also exports provider-native tool middleware helpers: `nomos.inspect_bedro
 | `nomos init [--preset customer_support\|strict_enterprise\|cloud_ops]` | Scaffolds starter `nomos.yaml` and example `@nomos.protect` script | `0` |
 | `nomos validate [nomos.yaml]` | Validates YAML syntax, Pydantic v2 schema, and non-`eval` Condition DSL | `0` valid · `2` invalid |
 | `nomos fuzz --target demo-support-agent --offline [--no-firewall]` | Runs full 50+10 OWASP suite with Rich tables, persists to SQLite, optional `--export` | `0` clean · `1` breach/FP · `2` error |
-| `nomos serve --host 127.0.0.1 --port 8000` | Launches FastAPI REST+SSE server and bundled 6-view Phoenix Command Center | `0` |
+| `nomos serve --host 127.0.0.1 --port 8000` | Launches FastAPI REST+SSE server and bundled 6-view Phoenix Command Center (Web) | `0` |
+| `nomos desktop [--port 8000]` | Launches the native **Electron Desktop App** (auto-starts local engine, also reachable at `http://127.0.0.1:8000`) | `0` |
 | `nomos report <run_id\|latest> --format sarif\|junit\|html\|json` | Exports persisted SQLite run to SARIF 2.1.0, JUnit XML, HTML, or JSON | `0` ok · `2` missing |
 | `nomos demo-seed` | Seeds one Baseline (`OFF`) + one Hardened (`ON`) offline run for instant diffing | `0` |
 
@@ -301,8 +302,13 @@ nomos validate nomos.yaml
 # Run full 50+10 offline fuzz suite in terminal
 nomos fuzz --target demo-support-agent --offline
 
-# Launch 6-View Command Center + REST/SSE API on http://127.0.0.1:8000
+# Launch 6-View Command Center in Web Browser (http://127.0.0.1:8000)
 nomos serve --port 8000
+
+# Or launch Native Electron Desktop App (also reachable at http://127.0.0.1:8000)
+cd desktop && npm install && cd ..
+nomos desktop
+# Windows shortcut: double-click Launch-Nomos-Desktop.bat
 ```
 
 ### Environment Variables Reference

@@ -1,0 +1,14 @@
+{
+  "name": "nomos-desktop",
+  "version": "1.0.0",
+  "description": "Nomos — Native Electron Desktop Wrapper for the Phoenix Red-Team Command Center (runs alongside http://127.0.0.1:8000)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "author": "Team XOF (Waleed Khalid & Nafees Aftab)",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}

@@ -3,6 +3,12 @@
 from __future__ import annotations
 
 import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
 from pathlib import Path
 from typing import Optional
 
@@ -250,6 +256,136 @@ def cmd_demo_seed(
 
     console.print(f"[green][OK][/green] Seeded Baseline (OFF): {r_off.run_id} ({r_off.breaches_detected} breaches)")
     console.print(f"[green][OK][/green] Seeded Hardened (ON):  {r_on.run_id} ({r_on.breaches_detected} breaches, {r_on.benign_passed}/{r_on.benign_total} benign)")
+
+
+def _check_local_health(url: str) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=0.6) as resp:
+            return resp.status == 200
+    except Exception:
+        return False
+
+
+def _find_native_app_browser() -> str | None:
+    """Locate an installed Chromium-based runtime supporting standalone --app desktop windows."""
+    candidates = [
+        Path(os.environ.get("ProgramFiles(x86)", r"C:\Program Files (x86)")) / "Microsoft" / "Edge" / "Application" / "msedge.exe",
+        Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Microsoft" / "Edge" / "Application" / "msedge.exe",
+        Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Google" / "Chrome" / "Application" / "chrome.exe",
+        Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "BraveSoftware" / "Brave-Browser" / "Application" / "brave.exe",
+        Path(os.environ.get("LOCALAPPDATA", "")) / "BraveSoftware" / "Brave-Browser" / "Application" / "brave.exe",
+    ]
+    for path in candidates:
+        if path.exists():
+            return str(path)
+    for name in ("msedge", "google-chrome", "chromium", "brave-browser"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+@app.command("desktop")
+def cmd_desktop(
+    port: int = typer.Option(8000, "--port", "-p", help="Local backend HTTP port shared with web browser"),
+    policy: Path = typer.Option(Path("nomos.yaml"), "--policy", help="Path to nomos.yaml"),
+    db_path: Path = typer.Option(Path(os.getenv("NOMOS_DB_PATH", "nomos.db")), "--db", help="Path to nomos.db"),
+) -> None:
+    """Launch Nomos as a standalone native desktop app window (also reachable at http://127.0.0.1:<port>)."""
+    repo_root = Path(__file__).resolve().parents[2]
+    desktop_dir = repo_root / "desktop"
+    electron_bin = desktop_dir / "node_modules" / ".bin" / ("electron.cmd" if os.name == "nt" else "electron")
+    url = f"http://127.0.0.1:{port}"
+    health_url = f"{url}/api/health"
+
+    # Mode 1: Full Electron desktop wrapper if installed
+    if electron_bin.exists():
+        env = dict(os.environ)
+        env["NOMOS_PORT"] = str(port)
+        console.print(
+            Panel.fit(
+                f"Runtime: [bold green]Electron Native Desktop App[/bold green]\n"
+                f"Shared Web URL: [bold cyan]{url}[/bold cyan]",
+                title="Nomos Desktop",
+            )
+        )
+        proc = subprocess.run([str(electron_bin), "."], cwd=str(desktop_dir), env=env)
+        raise typer.Exit(code=proc.returncode)
+
+    # Mode 2: Zero-download standalone Chromium/Edge desktop app window + managed local backend
+    browser_exe = _find_native_app_browser()
+    if not browser_exe:
+        console.print(
+            "[yellow]No Electron binary or Chromium/Edge app runtime detected. "
+            "Install Electron (`cd desktop && npm install`) or run `nomos serve --port 8000`.[/yellow]"
+        )
+        raise typer.Exit(code=2)
+
+    backend_proc: subprocess.Popen[bytes] | None = None
+    if not _check_local_health(health_url):
+        env = dict(os.environ)
+        env["NOMOS_POLICY_PATH"] = str(policy.resolve())
+        env["NOMOS_DB_PATH"] = str(db_path.resolve())
+        backend_proc = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "nomos.api.app:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(port),
+            ],
+            cwd=str(repo_root),
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        deadline = time.time() + 15.0
+        ready = False
+        while time.time() < deadline:
+            if _check_local_health(health_url):
+                ready = True
+                break
+            time.sleep(0.25)
+        if not ready:
+            if backend_proc:
+                backend_proc.terminate()
+            console.print(f"[red][ERR] Nomos backend did not start on {url}[/red]")
+            raise typer.Exit(code=2)
+
+    console.print(
+        Panel.fit(
+            f"Runtime: [bold green]Standalone Native Desktop Window[/bold green] ({Path(browser_exe).name} --app)\n"
+            f"Shared Web URL: [bold cyan]{url}[/bold cyan] (works in browser simultaneously)\n"
+            f"Optional Electron mode: run `cd desktop && npm install` then re-run `nomos desktop`",
+            title="Nomos Desktop",
+        )
+    )
+
+    profile_dir = Path(tempfile.gettempdir()) / "nomos-desktop-profile"
+    profile_dir.mkdir(parents=True, exist_ok=True)
+    app_cmd = [
+        browser_exe,
+        f"--app={url}",
+        "--window-size=1440,900",
+        f"--user-data-dir={profile_dir}",
+        "--no-first-run",
+        "--no-default-browser-check",
+    ]
+    try:
+        app_proc = subprocess.Popen(app_cmd)
+        app_proc.wait()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if backend_proc is not None and backend_proc.poll() is None:
+            backend_proc.terminate()
+            try:
+                backend_proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                backend_proc.kill()
 
 
 @app.command("serve")
